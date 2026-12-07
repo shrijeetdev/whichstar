@@ -20,6 +20,9 @@ test('known accounts land where they should', () => {
   const t = Object.fromEntries(FAMOUS.map(f => [f.login, classify(f)]));
   assert.equal(t.torvalds, 'blackhole'); assert.equal(t.antirez, 'supernova'); assert.equal(t.octocat, 'neutron'); assert.equal(t.tj, 'redsuper'); assert.equal(t.shrijeetdev, 'sunlike');
 });
+test('red stars are red and blue stars are blue', () => {
+  for (const f of [...FAMOUS, ...Object.values(SAMPLES)]) { const o = observe(f); if (/^Blue/.test(o.name)) assert.ok(o.rgb[2] > o.rgb[0], o.login); if (/^Red/.test(o.name)) assert.ok(o.rgb[0] > o.rgb[2] * 2, o.login); }
+});
 test('temperature is monotonic and the Sun is G2V', () => {
   let last = 0;
   for (let r = 0; r < 120; r += 0.1) { const k = kelvin(r); assert.ok(k >= last); last = k; }

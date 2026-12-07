@@ -87,10 +87,13 @@ export function summarise(user, repos, events, now = Date.now()) {
   };
 }
 
+// A type named after a colour has to be that colour.
+const tint = (type, k) => type.startsWith('blue') ? Math.max(k, 11000) : type.startsWith('red') ? Math.min(k, 3700) : k;
+
 export function observe(stats) {
   const type = classify(stats), reach = stats.stars + stats.followers;
   // Remnants are hot whatever their owner is doing; that is what makes them remnants.
-  const k = { whitedwarf: 12000, neutron: 40000, pulsar: 30000, supernova: 20000, protostar: 3600, browndwarf: 1800, nebula: 8000 }[type] ?? kelvin(stats.rate);
+  const k = { whitedwarf: 12000, neutron: 40000, pulsar: 30000, supernova: 20000, protostar: 3600, browndwarf: 1800, nebula: 8000 }[type] ?? tint(type, kelvin(stats.rate));
   return {
     ...stats, type, ...TYPES[type], reach, kelvin: k, rgb: colour(k),
     spectral: { whitedwarf: 'DA', neutron: 'NS', pulsar: 'PSR', supernova: 'SN II', blackhole: 'BH', nebula: 'H II', browndwarf: 'T5', wolfrayet: 'WN5', protostar: 'YSO' }[type] ?? spectral(k, reach),
