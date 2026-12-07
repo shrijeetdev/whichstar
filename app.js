@@ -111,7 +111,7 @@ $('#save').onclick = async e => {
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch { /* closed */ } return; }
   const a = el('a', { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); flash(b, 'Image saved');
 };
-$('#link').onclick = e => copy(e.currentTarget, `https://shrijeetdev.github.io/whichstar/?u=${current.login}`);
+$('#link').onclick = e => copy(e.currentTarget, `https://shrijeetdev.github.io/whichstar/s/${current.type}/?u=${current.login}`);
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(b, $('#' + b.dataset.copy).textContent));
 
 function snippets(login) {
