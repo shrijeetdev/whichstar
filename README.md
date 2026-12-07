@@ -58,7 +58,7 @@ Then add this to your README:
 
 Visitors open an issue and become a star in your README. Every seven people form a constellation, and older ones drift into the Milky Way. [See mine, and join it](https://github.com/shrijeetdev).
 
-Copy [this workflow](https://github.com/shrijeetdev/shrijeetdev/blob/main/.github/workflows/sky.yml) into your profile repo, run it once, and link `sky/sky.svg` to `https://github.com/YOU/YOU/issues/new?title=Add+my+star`.
+Copy [this workflow](sky/workflow.yml) into your profile repo, make sure Issues are on, run it once, and link `sky/sky.svg` to `https://github.com/YOU/YOU/issues/new?title=Add+my+star`.
 
 Nothing a visitor types reaches a shell, a file path or the SVG. Only the exact issue title and the author's username are read, and both are checked. Anyone can leave by opening an issue titled "Remove my star".
 
