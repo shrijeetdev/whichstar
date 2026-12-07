@@ -21,11 +21,12 @@ jobs:
   sky:
     if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Add my star') || startsWith(github.event.issue.title, 'Remove my star')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with: { ref: sky }
       - uses: shrijeetdev/whichstar/sky@main
+        with: { branch: sky }
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

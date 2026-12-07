@@ -26,6 +26,14 @@ Only public activity counts. Plenty of red dwarfs are secretly blue.
 
 ## Put your star on your profile
 
+1. **[Join the sky](https://github.com/shrijeetdev/whichstar/issues/new?title=Add+my+star&body=Just+press+Create.+Your+card+will+be+ready+in+a+few+minutes.)**. Press Create and a bot makes your card
+2. Paste the line it gives you into your README
+
+That's it. The card updates itself.
+
+<details>
+<summary>Prefer to run it yourself?</summary>
+
 It updates daily, so it changes when you do. In your profile repo, save this as `.github/workflows/star.yml` and run it once from the Actions tab:
 
 ```yaml
@@ -54,6 +62,8 @@ Then add this to your README:
 [![My GitHub star](./star.svg)](https://shrijeetdev.github.io/whichstar/?u=YOUR-USERNAME)
 ```
 
+</details>
+
 ## Give your profile a living sky
 
 Visitors open an issue and become a star in your README. Every seven people form a constellation, and older ones drift into the Milky Way. [See mine, and join it](https://github.com/shrijeetdev).
@@ -66,7 +76,7 @@ Nothing a visitor types reaches a shell, a file path or the SVG. Only the exact 
 
 - No framework, no build step, no dependencies
 - One WebGL shader draws all 16 types. The black hole traces light through curved space, so the disc you see above it is really behind it
-- A tiny Cloudflare Worker caches public GitHub data. If it is down, your browser asks GitHub directly
+- Your browser talks to the GitHub API directly, and GitHub Actions makes the cards. There is no server
 - `node --test` runs the tests
 
 ## Ideas wanted

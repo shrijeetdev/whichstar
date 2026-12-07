@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://shrijeetdev.github.io/whichstar/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://whichstar.vexocore.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -61,14 +61,20 @@
 
 <section class="sheet" id="readme">
   <h2>Put your star on your profile</h2>
-  <p>It updates itself every day, so it changes when you do. Save this as <code>.github/workflows/star.yml</code> in your profile repo:</p>
-  <div class="code"><pre id="wf"></pre><button data-copy="wf">Copy workflow</button></div>
-  <p>Run it once from the Actions tab, then add this line to your README:</p>
+  <p>Join the sky first: <a href="https://github.com/shrijeetdev/whichstar/issues/new?title=Add+my+star&amp;body=Just+press+Create.+Your+card+will+be+ready+in+a+few+minutes.">open this issue and press Create</a>. Your star appears on <a href="https://github.com/shrijeetdev">Shrijeet's profile</a> and your card is made for you. Then paste this line into your README:</p>
   <div class="code"><pre id="md"></pre><button data-copy="md">Copy line</button></div>
+  <p>The card updates itself, so it changes when you do.</p>
+  <details>
+    <summary>Prefer to run it yourself?</summary>
+    <p>Save this as <code>.github/workflows/star.yml</code> in your profile repo and run it once from the Actions tab:</p>
+    <div class="code"><pre id="wf"></pre><button data-copy="wf">Copy workflow</button></div>
+    <p>Then add this line to your README:</p>
+    <div class="code"><pre id="md2"></pre><button data-copy="md2">Copy line</button></div>
+  </details>
 </section>
 
 <footer class="sheet">
-  <p>Reads public GitHub data only. Results are cached for a few hours, and private work is never counted, so plenty of red dwarfs are secretly blue.</p>
+  <p>Reads public GitHub data straight from your browser. Private work is never counted, so plenty of red dwarfs are secretly blue.</p>
   <p>Made by <a href="https://github.com/shrijeetdev">Shrijeet Singh</a>. <a href="https://github.com/shrijeetdev/whichstar/issues/new?title=Add+my+star">Add your star to his sky</a>.</p>
 </footer>
 </body>

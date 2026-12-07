@@ -64,3 +64,6 @@ footer.sheet p + p { margin-top: .75rem; color: #fff; }
   form { margin-top: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+details { margin-top: 1.75rem; }
+summary { cursor: pointer; margin-bottom: 1rem; }
+details p { max-width: 62ch; color: var(--soft); }

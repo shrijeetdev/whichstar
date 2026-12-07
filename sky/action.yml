@@ -3,5 +3,6 @@ description: A night sky for your profile README. Visitors open an issue and bec
 author: shrijeetdev
 inputs:
   path: { description: Folder for sky.svg and sky.json, default: sky }
+  branch: { description: Branch the sky is committed to, default: main }
   token: { description: Token with issues write, default: '${{ github.token }}' }
 runs: { using: node24, main: run.mjs }
