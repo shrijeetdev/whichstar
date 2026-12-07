@@ -14,10 +14,18 @@ let current = null, ticket = 0;
 const key = l => 'ws1:' + l.toLowerCase();
 const cached = l => { try { const c = JSON.parse(localStorage.getItem(key(l))); return c && Date.now() - c.at < 6 * 36e5 ? c.s : null; } catch { return null; } };
 const keep = (l, s) => { try { localStorage.setItem(key(l), JSON.stringify({ at: Date.now(), s })); } catch { /* private mode */ } };
+// The Worker shares one cached answer between everyone. If it is down, ask GitHub from this browser instead.
+async function viaWorker(login) {
+  try {
+    const r = await fetch(`https://whichstar.vexocore.workers.dev/${login}.json`, { signal: AbortSignal.timeout(5000) });
+    if (r.status === 404) throw { status: 404 };
+    return r.ok ? await r.json() : null;
+  } catch (e) { if (e.status === 404) throw e; return null; }
+}
 async function find(login) {
   const hit = cached(login);
   if (hit) return hit;
-  try { const s = await fetchStats(login); keep(login, s); return s; }
+  try { const s = await viaWorker(login) ?? await fetchStats(login); keep(login, s); return s; }
   catch (e) { if (famous[login.toLowerCase()] && e.status !== 404) return famous[login.toLowerCase()]; throw e; }
 }
 function explain(e, login) {

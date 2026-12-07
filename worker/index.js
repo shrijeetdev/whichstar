@@ -4,7 +4,7 @@ import { fetchStats, observe, LOGIN } from '../src/engine.js';
 import { card } from '../src/card.js';
 
 const HEAD = { 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' };
-const text = (msg, status) => new Response(msg, { status, headers: { ...HEAD, 'cache-control': 'public, max-age=60' } });
+const text = (msg, status, why) => new Response(msg, { status, headers: { ...HEAD, 'cache-control': status === 503 ? 'no-store' : 'public, max-age=60', ...(why && { 'x-github-status': String(why), 'access-control-expose-headers': 'x-github-status' }) } });
 
 export default {
   async fetch(req, env, ctx) {
@@ -22,6 +22,6 @@ export default {
         ...(kind === 'svg' && { 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; font-src data:" }) } });
       ctx.waitUntil(cache.put(key, res.clone()));
       return res;
-    } catch (e) { return e.status === 404 ? text('No such GitHub account', 404) : text('GitHub is busy, try again soon', 503); }
+    } catch (e) { return e.status === 404 ? text('No such GitHub account', 404) : text('GitHub is busy, try again soon', 503, e.status || 'error'); }
   },
 };

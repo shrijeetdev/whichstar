@@ -66,7 +66,7 @@ Nothing a visitor types reaches a shell, a file path or the SVG. Only the exact 
 
 - No framework, no build step, no dependencies
 - One WebGL shader draws all 16 types. The black hole traces light through curved space, so the disc you see above it is really behind it
-- Your browser talks to the GitHub API directly. There is no server
+- A tiny Cloudflare Worker caches public GitHub data. If it is down, your browser asks GitHub directly
 - `node --test` runs the tests
 
 ## Ideas wanted
