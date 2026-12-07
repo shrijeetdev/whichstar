@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which star are you? Your GitHub account as a real type of star</title>
+<meta name="description" content="Type a GitHub username and see which type of star the account is: red dwarf, pulsar, supernova or black hole. Free, open source, no login.">
+<link rel="canonical" href="https://shrijeetdev.github.io/whichstar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You've been giving stars away. Find out which one you are.">
+<meta property="og:description" content="Your GitHub account as a real type of star. No login.">
+<meta property="og:url" content="https://shrijeetdev.github.io/whichstar/">
+<meta property="og:image" content="https://shrijeetdev.github.io/whichstar/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Which star are you?","url":"https://shrijeetdev.github.io/whichstar/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"Shrijeet Singh","url":"https://shrijeetsingh.com"}}</script>
+</head>
+<body>
+<section class="stage">
+  <canvas id="star" aria-hidden="true"></canvas>
+  <a class="repo" href="https://github.com/shrijeetdev/whichstar">Source on GitHub</a>
+  <main class="words">
+    <div id="intro">
+      <h1>You've been giving stars away. Find out which one you are.</h1>
+    </div>
+    <div id="result" hidden aria-live="polite">
+      <p class="who"></p>
+      <h2 class="type" tabindex="-1"></h2>
+      <p class="line"></p>
+      <dl class="facts"></dl>
+      <p class="next"></p>
+    </div>
+    <form id="ask" novalidate>
+      <label for="u">GitHub username</label>
+      <div class="row"><input id="u" name="u" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="51" enterkeyhint="go"><button>Find my star</button></div>
+      <p id="err" role="alert"></p>
+    </form>
+    <div class="acts" hidden>
+      <button id="save">Save image</button><button id="link">Copy link</button><a href="#readme">Put it on my profile</a>
+    </div>
+    <p class="try">Or look up <span id="famous"></span></p>
+  </main>
+</section>
+
+<section class="sheet" id="chart">
+  <h2>Where you sit in the sky</h2>
+  <p>Astronomers sort stars by how hot they burn and how bright they shine. So does this. Heat is how often you ship in public. Brightness is how many stars and followers you have.</p>
+  <figure><svg id="hr" role="img" aria-label="Chart of GitHub accounts by public activity and reach"></svg></figure>
+</section>
+
+<section class="sheet">
+  <h2>All sixteen kinds</h2>
+  <p>Pick one to see it burn.</p>
+  <ul id="kinds"></ul>
+</section>
+
+<section class="sheet" id="readme">
+  <h2>Put your star on your profile</h2>
+  <p>It updates itself every day, so it changes when you do. Save this as <code>.github/workflows/star.yml</code> in your profile repo:</p>
+  <div class="code"><pre id="wf"></pre><button data-copy="wf">Copy workflow</button></div>
+  <p>Run it once from the Actions tab, then add this line to your README:</p>
+  <div class="code"><pre id="md"></pre><button data-copy="md">Copy line</button></div>
+</section>
+
+<footer class="sheet">
+  <p>Reads public GitHub data straight from your browser. Nothing is stored, and private work is never counted, so plenty of red dwarfs are secretly blue.</p>
+  <p>Made by <a href="https://github.com/shrijeetdev">Shrijeet Singh</a>. <a href="https://github.com/shrijeetdev/shrijeetdev/issues/new?title=Add+my+star">Add your star to his sky</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+name: Living sky
+description: A night sky for your profile README. Visitors open an issue and become a star in it.
+author: shrijeetdev
+inputs:
+  path: { description: Folder for sky.svg and sky.json, default: sky }
+  token: { description: Token with issues write, default: '${{ github.token }}' }
+runs: { using: node24, main: run.mjs }

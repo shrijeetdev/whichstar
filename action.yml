@@ -1,0 +1,11 @@
+name: Which star are you?
+description: Turn your GitHub account into a real type of star and show it on your profile README.
+author: shrijeetdev
+branding: { icon: star, color: blue }
+inputs:
+  username: { description: GitHub username, default: '${{ github.repository_owner }}' }
+  path: { description: Where to save the SVG, default: star.svg }
+  token: { description: Token used only to read public data, default: '${{ github.token }}' }
+outputs:
+  type: { description: Your star type }
+runs: { using: node24, main: action/run.mjs }
